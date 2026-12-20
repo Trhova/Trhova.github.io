@@ -37,7 +37,7 @@ Most routine edits are in these files:
 - `app/cv/page.tsx`
   - CV page layout and placeholder sections
 - `app/page.tsx`
-  - homepage layout, right-hand card, headshot block
+  - homepage layout (hero, about, areas band, recent papers, recent posts)
 
 ## Guides infrastructure
 
@@ -135,7 +135,6 @@ rtk rg -n "guideModules|publishedGuides|getGuideHeadings|GuidesMenu" /home/trhov
 - The site is live and working from `main`
 - GitHub Pages deploy works
 - The repo must stay public for free GitHub Pages hosting
-- There is an existing non-blocking Next.js warning from `app/page.tsx` because the headshot still uses raw `<img>` instead of `next/image`
 
 ## Things that were intentionally left rough
 

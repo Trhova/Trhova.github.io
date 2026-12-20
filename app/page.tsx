@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import profile from "@/data/profile.json";
@@ -30,68 +29,76 @@ export default function HomePage() {
   return (
     <>
       <SiteNav />
-      <main id="main-content" className="personal-home">
-        <section className="profile-intro">
-          <Container className="profile-intro-layout">
-            <Image
-              src={profile.headshot}
-              alt={`${profile.name} headshot`}
-              width={180}
-              height={180}
-              sizes="(max-width: 780px) 128px, 180px"
-              className="profile-photo"
-              priority
-            />
-            <div>
-              <h1>{profile.name}</h1>
-              <p className="profile-tagline">{profile.tagline}</p>
-              <div className="profile-contacts">
-                {contacts.map(({ label, href }) => (
-                  <a key={label} href={href} className="text-link">
-                    {label}
-                    <ArrowUpRight size={15} />
-                  </a>
-                ))}
-              </div>
+      <main id="main-content">
+        <section className="hero">
+          <Container>
+            <p
+              className="hero-tagline fade-in"
+              style={{ "--delay": "0.1s" } as React.CSSProperties}
+            >
+              {profile.tagline}
+            </p>
+            <h1
+              className="hero-headline fade-in"
+              style={{ "--delay": "0.3s" } as React.CSSProperties}
+            >
+              {profile.name}
+            </h1>
+            <div
+              className="contact-pills fade-in"
+              style={{ "--delay": "0.55s" } as React.CSSProperties}
+            >
+              {contacts.map(({ label, href }) => (
+                <a
+                  key={label}
+                  href={href}
+                  className={
+                    label === "Email" ? "pill-link primary" : "pill-link"
+                  }
+                >
+                  {label}
+                  <ArrowUpRight size={16} />
+                </a>
+              ))}
             </div>
           </Container>
         </section>
-        <section id="about" className="personal-section">
-          <Container>
-            <div className="section-heading">
-              <h2>About me</h2>
-            </div>
-            <div className="personal-about-layout">
-              <div className="about-copy">
-                {profile.about.paragraphs.map((p) => (
-                  <p key={p}>{p}</p>
-                ))}
-              </div>
-              <aside className="working-areas">
-                <h3>Areas &amp; working style</h3>
-                <ul>
-                  {areas.map((area) => (
-                    <li key={area}>{area}</li>
-                  ))}
-                </ul>
-                <p>
-                  Open to collaboration on data-driven microbiome projects,
-                  especially where sequencing, multi-omics, imaging, and model
-                  systems need to be tied back to a clear biological question.
-                </p>
-              </aside>
+        <section id="about" className="band band-first">
+          <Container className="split">
+            <h2 className="section-heading">About me</h2>
+            <div className="about-copy">
+              {profile.about.paragraphs.map((p) => (
+                <p key={p}>{p}</p>
+              ))}
             </div>
           </Container>
         </section>
-        <section className="personal-section compact-papers">
-          <Container>
-            <div className="section-heading heading-with-link">
-              <h2>Recent papers</h2>
+        <section className="band band-teal">
+          <Container className="split">
+            <div className="split-side">
+              <h2 className="section-heading">Areas &amp; working style</h2>
+              <p className="areas-note">
+                Open to collaboration on data-driven microbiome projects,
+                especially where sequencing, multi-omics, imaging, and model
+                systems need to be tied back to a clear biological question.
+              </p>
+            </div>
+            <ul className="pills">
+              {areas.map((area) => (
+                <li key={area}>{area}</li>
+              ))}
+            </ul>
+          </Container>
+        </section>
+        <section className="band">
+          <Container className="split">
+            <div className="split-side">
+              <h2 className="section-heading">Recent papers</h2>
               <Link className="text-link" href="/publications/">
                 All publications <ArrowRight size={17} />
               </Link>
             </div>
-            <div className="recent-paper-list">
+            <div className="paper-list">
               {publications
                 .filter((p) => p.year === 2026)
                 .map((pub) => (
@@ -109,11 +116,9 @@ export default function HomePage() {
             </div>
           </Container>
         </section>
-        <section id="writing" className="personal-section">
+        <section id="writing" className="band band-soft">
           <Container>
-            <div className="section-heading">
-              <h2>Recent posts</h2>
-            </div>
+            <h2 className="section-heading posts-heading">Recent posts</h2>
             <div className="reading-grid">
               {writing.posts.map((post) => (
                 <WritingCard key={post.id} post={post} />

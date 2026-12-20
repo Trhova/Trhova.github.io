@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 import profile from "@/data/profile.json";
+import { siteBody, siteScript } from "@/lib/siteFonts";
 
 function themeInitScript() {
   // Runs before hydration to avoid a flash of incorrect theme.
@@ -48,7 +49,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html
+      lang="en"
+      className={`${siteBody.variable} ${siteScript.variable}`}
+      suppressHydrationWarning
+    >
       <head>
         <meta name="color-scheme" content="light dark" />
         <script dangerouslySetInnerHTML={{ __html: themeInitScript() }} />
