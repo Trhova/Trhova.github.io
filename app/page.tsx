@@ -19,6 +19,24 @@ const areas = [
   "Mouse models",
   "Translational microbiome research",
 ];
+const now = [
+  {
+    title: "Microbial foods and metabolic health",
+    text: "I am setting up new projects on microbial foods, the microbiome and metabolic health, from in vitro and in vivo studies to clinical trials.",
+  },
+  {
+    title: "Nutrition-focused clinical studies",
+    text: "I help plan clinical studies: turning a biological hypothesis into endpoints, a sampling plan, biomarker and omics readouts, and the analysis that follows.",
+  },
+  {
+    title: "Supervision",
+    text: "I supervise two PhD students, recruit the students for the new projects, and support MSc and BSc projects from wet-lab design to analysis and writing.",
+  },
+  {
+    title: "AI in everyday research",
+    text: "I build AI-assisted workflows for analysis and literature work, with checks that keep the results open to scrutiny. My latest preprint benchmarks protein language models.",
+  },
+];
 const contacts = [
   { label: "Google Scholar", href: profile.links.googleScholar },
   { label: "LinkedIn", href: profile.links.linkedin },
@@ -73,7 +91,26 @@ export default function HomePage() {
             </div>
           </Container>
         </section>
-        <section className="band band-teal">
+        <section id="now" className="band band-soft">
+          <Container className="split">
+            <div className="split-side">
+              <h2 className="section-heading">What I’m doing now</h2>
+              <p className="now-lead">
+                Co-PI at DTU BRIGHT, Technical University of Denmark, since
+                September 2026. I finished my PhD there in May 2026.
+              </p>
+            </div>
+            <div className="now-grid">
+              {now.map((item) => (
+                <article className="now-item" key={item.title}>
+                  <h3>{item.title}</h3>
+                  <p>{item.text}</p>
+                </article>
+              ))}
+            </div>
+          </Container>
+        </section>
+        <section className="band band-teal band-compact">
           <Container className="split">
             <div className="split-side">
               <h2 className="section-heading">Areas &amp; working style</h2>

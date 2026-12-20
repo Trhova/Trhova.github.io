@@ -52,7 +52,7 @@ export function SiteNav() {
             tv<span>.</span>
           </span>
           <span>
-            Troels Holger Vaaben<small>Scientist · DTU BRIGHT</small>
+            Troels Holger Vaaben<small>Co-PI · DTU BRIGHT</small>
           </span>
         </Link>
         <div className="nav-actions">

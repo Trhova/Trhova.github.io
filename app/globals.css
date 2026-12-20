@@ -534,23 +534,50 @@ h3 a svg,
   color: rgb(255 255 255 / 0.9);
 }
 .pills {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.9rem 1.1rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
 }
 .pills li {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 3.4rem;
-  padding: 0.45rem 1rem;
-  border: 2px solid rgb(var(--green));
+  padding: 0.3rem 0.95rem;
+  border: 1.5px solid rgb(var(--green));
   border-radius: 999px;
   background: rgb(var(--surface));
   color: rgb(var(--text));
-  font-size: 1rem;
+  font-size: 0.92rem;
+  line-height: 1.4;
+}
+.band-compact {
+  padding: 3.25rem 0;
+}
+.band-compact .section-heading {
+  font-size: clamp(1.9rem, 3.4vw, 2.4rem);
+}
+.band-compact .areas-note {
+  margin-top: 0.9rem;
+  font-size: 0.98rem;
+}
+.now-lead {
+  margin-top: 1rem;
+  color: rgb(var(--muted));
+}
+.now-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2rem 2.5rem;
+}
+.now-item {
+  padding-left: 1.1rem;
+  border-left: 3px solid rgb(var(--green));
+}
+.now-item h3 {
+  font-size: 1.2rem;
+  font-weight: 600;
   line-height: 1.3;
-  text-align: center;
+  margin-bottom: 0.4rem;
+}
+.now-item p {
+  font-size: 1rem;
 }
 .publication-venue {
   font-size: 0.82rem;
@@ -844,9 +871,6 @@ h3 a svg,
   .split {
     gap: 1.75rem;
   }
-  .pills {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
   .resource-grid {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -872,7 +896,7 @@ h3 a svg,
     height: 32px;
     font-size: 1.15rem;
   }
-  .pills,
+  .now-grid,
   .inspiration-group > div {
     grid-template-columns: minmax(0, 1fr);
   }
