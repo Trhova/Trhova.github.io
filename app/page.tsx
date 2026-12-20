@@ -19,22 +19,18 @@ const areas = [
   "Mouse models",
   "Translational microbiome research",
 ];
-const now = [
+const research = [
   {
-    title: "Microbial foods and metabolic health",
-    text: "I am setting up new projects on microbial foods, the microbiome and metabolic health, from in vitro and in vivo studies to clinical trials.",
+    title: "Cancer",
+    line: "How gut microbes change the body’s response to a tumour.",
   },
   {
-    title: "Nutrition-focused clinical studies",
-    text: "I help plan clinical studies: turning a biological hypothesis into endpoints, a sampling plan, biomarker and omics readouts, and the analysis that follows.",
+    title: "Food",
+    line: "What microbial foods do to the gut and to metabolism.",
   },
   {
-    title: "Supervision",
-    text: "I supervise two PhD students, recruit the students for the new projects, and support MSc and BSc projects from wet-lab design to analysis and writing.",
-  },
-  {
-    title: "AI in everyday research",
-    text: "I build AI-assisted workflows for analysis and literature work, with checks that keep the results open to scrutiny. My latest preprint benchmarks protein language models.",
+    title: "AI",
+    line: "Where AI models help in biology, and where they don’t.",
   },
 ];
 const contacts = [
@@ -62,9 +58,15 @@ export default function HomePage() {
             >
               {profile.name}
             </h1>
+            <p
+              className="hero-mission fade-in"
+              style={{ "--delay": "0.45s" } as React.CSSProperties}
+            >
+              {profile.mission}
+            </p>
             <div
               className="contact-pills fade-in"
-              style={{ "--delay": "0.55s" } as React.CSSProperties}
+              style={{ "--delay": "0.65s" } as React.CSSProperties}
             >
               {contacts.map(({ label, href }) => (
                 <a
@@ -91,20 +93,17 @@ export default function HomePage() {
             </div>
           </Container>
         </section>
-        <section id="now" className="band band-soft">
-          <Container className="split">
-            <div className="split-side">
-              <h2 className="section-heading">What I’m doing now</h2>
-              <p className="now-lead">
-                Co-PI at DTU BRIGHT, Technical University of Denmark, since
-                September 2026. I finished my PhD there in May 2026.
-              </p>
-            </div>
-            <div className="now-grid">
-              {now.map((item) => (
-                <article className="now-item" key={item.title}>
-                  <h3>{item.title}</h3>
-                  <p>{item.text}</p>
+        <section id="research" className="band band-soft">
+          <Container>
+            <h2 className="section-heading">Current research areas</h2>
+            <p className="research-lead">
+              Co-PI at DTU BRIGHT, Technical University of Denmark.
+            </p>
+            <div className="research-grid">
+              {research.map((area) => (
+                <article className="research-area" key={area.title}>
+                  <h3>{area.title}</h3>
+                  <p>{area.line}</p>
                 </article>
               ))}
             </div>

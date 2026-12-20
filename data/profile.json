@@ -9,9 +9,11 @@
   },
   "about": {
     "paragraphs": [
-      "I’m a bioinformatician working in microbial genomics, mainly focused on how microbes and hosts interact in things like infectious disease and cancer. I spend a lot of time working with metagenomics, pangenomics, and different types of omics data, trying to piece together what’s actually going on biologically.",
-      "Most of my work revolves around microbiome data, where I’m interested in connecting who’s there (microbes), what they can do (functions), and how the host responds. I like building analyses and workflows that make those connections easier to understand and use in real projects. From the microscopic worm C. elegans to mouse models and patient-derived organoids, I enjoy working across biological systems to better understand host–microbe interactions in real-world contexts.",
+      "I’m Troels, Co-PI at DTU BRIGHT. I started in the wet lab, engineering microbes and testing what they do to a host, from the microscopic worm C. elegans to mouse models and patient-derived organoids.",
+      "Somewhere along the way I got hooked on the data. Metagenomics, multi-omics and high-content imaging all turned out to be ways of asking the same thing: who’s there, what can they do, and how does the host respond?",
+      "These days I work across both worlds and spend most of my time on data and AI, but I still like an analysis best when it leads back to an experiment.",
       "If you’re working on something similar, or just have some cool microbiome data, feel free to reach out."
     ]
-  }
+  },
+  "mission": "I study how microbes and food shape health, from cancer to metabolism."
 }
